@@ -1,0 +1,12 @@
+{
+  "title": "修复试色小样",
+  "rows": 2,
+  "columns": 2,
+  "layers": ["罩色", "底色"],
+  "before": [["底色", "罩色"]],
+  "slots": [
+    {"name": "A", "row": 0, "column": 0, "layer": "底色"},
+    {"name": "B", "row": 0, "column": 1, "layer": "罩色"},
+    {"name": "C", "row": 1, "column": 0, "layer": "底色"}
+  ]
+}

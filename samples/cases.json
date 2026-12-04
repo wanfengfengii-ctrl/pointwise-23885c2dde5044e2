@@ -1,0 +1,8 @@
+{
+  "fixed": ["X=A"],
+  "overlap": ["X=A,B", "Y=A,B", "Z=C"],
+  "chain": ["X=A,B", "Y=B,C", "Z=C"],
+  "no_assignment": ["X=A", "Y=A"],
+  "compatible_old_page": ["X=A,B", "Y=A,B,C", "Z=C,D"],
+  "all_pending": ["X=A,B", "Y=A,B"]
+}
