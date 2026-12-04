@@ -61,6 +61,7 @@ def render_receipt(
         f'<h1 id="receipt-summary" data-receipt="{receipt_id}">照片收件 {receipt_id}</h1>'
         f'<p><a id="photo-origin" href="/receipts/{receipt_id}/photo" download="{filename}">{filename}</a>'
         f' · <a id="receipt-link" href="/receipts/{receipt_id}">当前收件</a>'
+        f' · <a id="clean-entry" href="/receipts/{receipt_id}/clean">洁净核对</a>'
         f' · <a href="/sheets/{receipt.sheet_id}">试色单 {receipt.sheet_id}</a></p>{feedback}'
         '<h2>当前逐笔结果</h2><table><thead><tr><th>原笔</th><th>状态</th><th>位标</th>'
         f'<th>首执或操作</th></tr></thead><tbody>{rows}</tbody></table>'

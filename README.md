@@ -43,6 +43,33 @@ python3 -B -m unittest -v tests.test_finish.FinishTests.test_frozen_book_reload
 
 布局字段为 `title`、`rows`、`columns`、`layers`、`before` 和 `slots`。`before` 的每对材料按早、晚填写。格位字段为 `name`、`row`、`column`、`layer`。行列从左上原点按整数格计数。格名、笔号使用字母、数字、下划线或连字符。行、列从 0 起，同一格名或行列组合只能写一次。材料和格位引用按原单识别。观察用一行一笔、等号右侧逗号分隔候选，重复候选按第一次出现保留。
 
+## 洁净对照办理
+
+洁净对照接口的完整契约以 `CLEAN.md` 为准。先启动独立接触台（各自落库 `contacts.sqlite3`），
+再用 `--contact-url` 启动编册台（即本工作台，库仍是 `workspace.sqlite3`）：
+
+```sh
+python3 -B -m contact_station.port --database contacts.sqlite3 --port 8001
+python3 -B -m workbench.application --database workspace.sqlite3 --host 127.0.0.1 --port 8000 --contact-url http://127.0.0.1:8001
+```
+
+从原收件页的「洁净核对」入口（`GET /receipts/{id}/clean`）开启一轮：轮内名单是开启时
+已归位首执的快照，另有一枚起初沾色的刮片 `tool`。转触登记在接触台
+`POST /contacts/{receipt_id}`（`request_id`、`donor`、`recipient`），实办返回
+`contact_id` 与按实办顺序编号的 `seq`；沾色按实触当时的供方状态传播、受方沾色后保留。
+编册台 `POST /receipts/{id}/cleanbooks` 凭请求号与非空首执名单签册：全部洁净才出
+洁净册（`GET /cleanbooks/{book_id}`，`Accept: application/json` 读回 `book_id`、
+`receipt_id`、`first_ids`、`cutoff`、`photo_url`）；沾色返回 409 与按失格首执号
+列出的实执链；接触台断联失答未核清返回 202，同号同参重投续办；同号改参或串收件
+返回 409，未知收件或册号 404，格式错 422。已出洁净册冻结名单与接触截点，后续沾色
+不改旧册；普通封册与旧册地址保持不变。
+
+```sh
+python3 -B check_project.py
+python3 -B clean_fixture.py
+python3 -B -m unittest -v tests.test_clean
+```
+
 ## 状态和计算
 
 - `layout` 持有定版单。定版层序满足材料先后关系，多个可排材料按声明顺序选择。重复格名、重复实格、越界、未知材料和层序环在定版前拒绝。
